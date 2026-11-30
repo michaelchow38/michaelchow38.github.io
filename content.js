@@ -92,6 +92,65 @@ window.SITE = {
      Copy a whole { ... } block to add a project. */
   projects: [
     {
+      id: "epl-player-wage-value",
+      title: "Paying for Performance: Three Questions About Premier League Wages",
+      year: "2026",
+      status: "completed",
+      labels: ["Data Visualization", "JavaScript", "Data Analysis"],
+      summary: "Three business questions about Premier League player wages, each answered with an interactive web chart built a different way: hand-written SVG, HTML Canvas, and D3.js.",
+      image: "projects/epl-player-wage-value/q2-recruitment-canvas.png",
+      imageAlt: "Scatter plot of annual wage against goals plus assists per 90 minutes, with Salah, Isak and Haaland labeled",
+      facts: [
+        { label: "Data", value: "2024/25 player salaries (684 players) joined to player stats (Kaggle, flynn28)" },
+        { label: "Tools", value: "JavaScript, SVG, HTML Canvas, D3.js v7, Python (pandas) for data prep" },
+        { label: "Methods", value: "Name + club join, playing-time tiers, per-90 rates, log scales, hit-testing, D3 data joins" }
+      ],
+      sections: [
+        { heading: "Overview", text: "Premier League clubs spent about £2.5bn on player wages in 2024/25. I joined player salaries to player stats and asked three questions a club's finance or recruitment team would care about. Each one is answered on a single web page with one interactive chart, and each chart uses a different web technology: plain SVG, HTML Canvas, and the D3.js library. Open the live page with the button below to hover, filter and explore." },
+        { heading: "How I built it", points: [
+          "Joined player_salaries.csv (684 contracted players) to player_stats.csv on player name and club in Python, mapping spelling differences by hand. Players with no stats row for their club count as 0 league minutes",
+          "Prepared three small datasets (wages by playing-time tier per club, per-90 output for regular outfield players, and wages per 90 minutes by age and position) and saved them as data.js",
+          "Chose chart colors with a palette checker, so the categories stay distinct for colorblind viewers on the site's dark background",
+          "Every chart has hover tooltips and a \"view data as a table\" option, and the page works on phones"
+        ] },
+        { heading: "Question 1 (SVG): How much of each club's wage bill goes to players who barely play?", text: "A 100% stacked bar per club splits its wage bill into regulars (1,800+ minutes), rotation players (450–1,799) and players who barely played (under 450). It's written in plain JavaScript that creates SVG elements, with no chart library; even the tooltip is SVG.", image: { src: "projects/epl-player-wage-value/q1-wage-efficiency-svg.png", caption: "Share of each club's wages by playing time, sorted by the share spent on barely-used players" }, points: [
+          "About 21% of all league wages (£511m) went to players with under 450 league minutes",
+          "Brentford (44.5%) and Southampton (34.5%) had the highest shares, driven by long injuries and fringe contracts; Tottenham had the lowest (8.1%)",
+          "A high share isn't automatically bad management (Brentford still finished 9th), but it shows where wage spend is at risk"
+        ] },
+        { heading: "Question 2 (Canvas): Which players produce the most goals and assists for their wage?", text: "A scatter plot of annual wage (log scale) against goals + assists per 90 minutes for 291 outfield players with at least 900 minutes. Everything is drawn on an HTML canvas, including the legend and tooltip; hovering and clicking the legend use hit-testing on canvas coordinates.", image: { src: "projects/epl-player-wage-value/q2-recruitment-canvas.png", caption: "Dashed lines show each position's median. The shaded value zone is 0.5+ per 90 on under £3m a year." }, points: [
+          "For midfielders and forwards, wages barely predict output: the correlation between log wage and goals + assists per 90 is only 0.20",
+          "Mohamed Salah was the standout producer at 1.26 per 90",
+          "Eleven players produced 0.5+ per 90 on under £3m a year, including Rodrigo Muniz, Jacob Murphy, Yoane Wissa and Bryan Mbeumo: the profiles a recruitment team should scout"
+        ] },
+        { heading: "Question 3 (D3.js): At what age do clubs get the most playing time for their money?", text: "Bars show total wages divided by total minutes played, per 90 minutes, for each age group. Buttons filter by position, and D3 animates the bars and axis to the new values.", image: { src: "projects/epl-player-wage-value/q3-age-value-d3.png", caption: "Wages paid per 90 minutes played, all positions. The cheapest age group is highlighted." }, points: [
+          "Players aged 21–23 gave the most playing time per pound: about £226k in wages per 90 minutes, against £511k for players 33 and over",
+          "For defenders and midfielders, the cost per 90 rises almost steadily with age",
+          "For squad planning, that supports long contracts for players in their early-to-mid 20s and shorter, minutes-linked deals past 30"
+        ] },
+        { heading: "What I learned", points: [
+          "SVG is easiest when every mark needs its own hover and tooltip, because each shape is a real element in the page",
+          "Canvas handles hundreds of points smoothly, but I had to write my own hit-testing, legend clicks and high-resolution scaling",
+          "D3 saved the most work on scales, axes and animated updates, which made the position filter simple to add"
+        ] },
+        { heading: "Limitations", points: [
+          "Wages are published estimates, assumed to be in GBP, and loaned-out players stay under the club that holds their contract",
+          "Goals + assists per 90 undervalues defenders and defensive midfielders, so Question 2 is best read within a position",
+          "One season only; injuries explain much of the barely-used spending in Question 1"
+        ] }
+      ],
+      gallery: [
+        { src: "projects/epl-player-wage-value/q1-wage-efficiency-svg.png", caption: "Q1 (SVG): share of wages by playing time" },
+        { src: "projects/epl-player-wage-value/q2-recruitment-canvas.png", caption: "Q2 (Canvas): wage vs. goals + assists per 90" },
+        { src: "projects/epl-player-wage-value/q3-age-value-d3.png", caption: "Q3 (D3.js): wages per 90 minutes by age group" }
+      ],
+      links: [
+        { label: "Open the interactive page", url: "projects/epl-player-wage-value/" },
+        { label: "View code on GitHub", url: "https://github.com/michaelchow38/michaelchow38.github.io/tree/main/projects/epl-player-wage-value" },
+        { label: "Data source: Kaggle (flynn28)", url: "https://www.kaggle.com/datasets/flynn28/2025-premier-league-stats-matches-salaries" }
+      ]
+    },
+    {
       id: "premier-league-wages-excel",
       title: "Premier League 2024/25: Does Money Buy Points?",
       year: "2026",
