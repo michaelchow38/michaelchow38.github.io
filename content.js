@@ -92,6 +92,67 @@ window.SITE = {
      Copy a whole { ... } block to add a project. */
   projects: [
     {
+      id: "premier-league-wages-excel",
+      title: "Premier League 2024/25: Does Money Buy Points?",
+      year: "2026",
+      status: "completed",
+      labels: ["Data Analysis", "Excel", "Data Visualization"],
+      summary: "An Excel dashboard with PivotTables that compares every Premier League club's wage bill with its results, and finds which clubs and players gave the most for their money.",
+      image: "projects/premier-league-wages-excel/cover.png",
+      imageAlt: "Excel dashboard with KPI tiles, a club spotlight, a bar chart of wage bills by club and a scatter of wages against points",
+      facts: [
+        { label: "Data", value: "2024/25 standings, team and player salaries, and team and player stats (Kaggle, flynn28): 20 clubs, 684 players" },
+        { label: "Tools", value: "Excel: Tables, PivotTables, charts, data validation, conditional formatting" },
+        { label: "Methods", value: "Joining five CSVs, calculated columns, INDEX/MATCH, SUMIF, MAXIFS, RANK, RSQ" }
+      ],
+      sections: [
+        { heading: "Overview", text: "Premier League clubs spend very different amounts on wages. Manchester City's wage bill is about six times Ipswich Town's. I built an Excel workbook to test how much that spending actually shows up in the league table, and which clubs and players delivered the most per pound. The workbook has a dashboard, two Excel Tables, three PivotTables, an analysis sheet that feeds the charts, and a notes sheet. You can open it in your browser from the button below." },
+        { heading: "How I built it", points: [
+          "Joined five CSVs: standings, team wages and team stats into a Teams table (all 20 clubs matched), and player salaries with player stats into a Players table matched on name and club",
+          "Cleaned the player join: mapped spelling differences by hand (for example, Manuel Ugarte → Manuel Ugarte Ribeiro) and kept 158 players with no league minutes, such as loanees and backup keepers, at 0 appearances rather than dropping them",
+          "Grouped 20 position codes (CB, LB, DM, AM, LW and so on) into Goalkeeper, Defender, Midfielder and Forward, and banded ages from U21 to 33+ with a formula",
+          "Added calculated columns: Wage Rank, Rank Gap (wage rank minus league position), £ per Point, £ per Goal, Goals − xG, and points from each club's last five results",
+          "Built three PivotTables on one cache: wage bill by club and position, a position summary, and an age-band summary",
+          "Fed every chart from formula tables (INDEX/MATCH on ranks, SUMIF, AVERAGEIF, MAXIFS) so the dashboard re-sorts and updates if the data changes",
+          "Added a dropdown (data validation) so viewers can pick any club and see its position, wage bill, wage rank, cost per point, form and highest-paid player"
+        ] },
+        { heading: "Does a bigger wage bill buy more points?", text: "Only partly. A scatter of wage bill against points slopes upward, but wages explain just 23% of the variation in points (R²). Plenty of clubs sit far from the trend line.", image: { src: "projects/premier-league-wages-excel/wages-vs-points.png", caption: "Each dot is a club. The dashed line is the linear trend." } },
+        { heading: "Who over- and under-performed their wage bill?", text: "Rank Gap compares where a club ranks in wages with where it finished. A positive number means it finished higher than its wage bill would predict.", image: { src: "projects/premier-league-wages-excel/rank-gap.png", caption: "Places above (blue) or below (orange) wage-bill rank, in order of final position" }, points: [
+          "Brentford had the 19th-biggest wage bill but finished 9th (+10), the biggest over-performance in the league",
+          "Nottingham Forest (14th in wages, 7th in the table) and Brighton (15th, 8th) both beat their wage rank by 7 places",
+          "Champions Liverpool ranked only 5th in wages",
+          "Manchester United had the 2nd-biggest wage bill and finished 16th (−14). Tottenham, 7th in wages, finished 17th (−10)"
+        ] },
+        { heading: "What does a point cost?", text: "Dividing each club's annual wage bill by its points shows how efficiently the money turned into results.", image: { src: "projects/premier-league-wages-excel/cost-per-point.png", caption: "Annual wages per league point, cheapest first" }, points: [
+          "Brentford paid about £1.01m in wages per point, the best value in the league, followed by Forest (£1.31m) and Bournemouth (£1.39m)",
+          "Manchester United (£6.23m) and relegated Southampton (£6.27m) paid about six times as much per point",
+          "Among players with at least 5 goals and assists, Brentford's Kevin Schade was the best value at about £49k in wages per goal or assist"
+        ] },
+        { heading: "PivotTables", text: "The Pivots sheet breaks player wages down by club, position and age. Midfielders and forwards earn about £4m a year on average, against about £2.4m for goalkeepers. Players aged 29–32 are the best paid, at about £5.5m on average.", image: { src: "projects/premier-league-wages-excel/pivot-tables.png", caption: "Wage bill by club × position, position summary and age-band summary" } },
+        { heading: "What I learned", points: [
+          "Ranking clubs by the gap between wage rank and league position told a clearer story than raw totals",
+          "Joining player data across two sources needs checking by hand: names are spelled differently, and loaned players appear under one club in one file and another club in the other",
+          "Driving charts from formula tables instead of pasted values keeps a dashboard correct when the data changes"
+        ] },
+        { heading: "Limitations", points: [
+          "Wages are published estimates, assumed to be in GBP, not audited club accounts",
+          "Club wage totals include every contracted player, including loanees, so they overstate the cost of the matchday squad",
+          "One season only, and correlation is not causation: wages also reflect a club's history, size and transfer timing"
+        ] }
+      ],
+      gallery: [
+        { src: "projects/premier-league-wages-excel/cover.png", caption: "Dashboard: KPI tiles, club spotlight and charts" },
+        { src: "projects/premier-league-wages-excel/league-table.png", caption: "League table with wage context" },
+        { src: "projects/premier-league-wages-excel/pivot-tables.png", caption: "PivotTables" }
+      ],
+      links: [
+        { label: "Open the spreadsheet in your browser", url: "https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fmichaelchow38.github.io%2Fprojects%2Fpremier-league-wages-excel%2FPL_2024-25_Wages_vs_Performance.xlsx" },
+        { label: "Download the Excel file", url: "projects/premier-league-wages-excel/PL_2024-25_Wages_vs_Performance.xlsx" },
+        { label: "View on GitHub", url: "https://github.com/michaelchow38/michaelchow38.github.io/tree/main/projects/premier-league-wages-excel" },
+        { label: "Data source: Kaggle (flynn28)", url: "https://www.kaggle.com/datasets/flynn28/2025-premier-league-stats-matches-salaries" }
+      ]
+    },
+    {
       id: "contoso-sales-power-bi",
       title: "Contoso Sales: Who Buys What, and What Pays Off",
       year: "2026",
